@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Is It Your Birthday?</title>
+    <meta
+      name="description"
+      content="Click if it's your birthday for a magical Harry Potter unicorn birthday surprise!"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- SCREEN 1: Simple Landing Page -->
+    <main id="landing-screen" class="screen screen--landing is-active" aria-label="Birthday landing page">
+      <div class="landing-stars" aria-hidden="true"></div>
+      <div class="landing-glow" aria-hidden="true"></div>
+
+      <div class="landing-card">
+        <div class="landing-sparkle-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+            <path
+              d="M32 4L37.8 24.2L58 30L37.8 35.8L32 56L26.2 35.8L6 30L26.2 24.2L32 4Z"
+              fill="url(#sparkleGrad)"
+            />
+            <circle cx="51" cy="13" r="3.5" fill="#ffd94a" />
+            <circle cx="14" cy="49" r="2.8" fill="#46f3ff" />
+            <defs>
+              <linearGradient id="sparkleGrad" x1="6" y1="4" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffe066" />
+                <stop offset="0.5" stop-color="#ff5ec4" />
+                <stop offset="1" stop-color="#45f0ff" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <button id="birthday-btn" class="birthday-btn" type="button">
+          <span class="birthday-btn__shimmer" aria-hidden="true"></span>
+          <span class="birthday-btn__label">Click if it's your birthday</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Magical transition flash -->
+    <div id="portal-flash" class="portal-flash" aria-hidden="true"></div>
+
+    <!-- SCREEN 2: Harry Potter Unicorn Birthday Celebration -->
+    <section
+      id="celebration-screen"
+      class="screen screen--celebration"
+      aria-label="Happy Birthday Celebration"
+      aria-hidden="true"
+    >
+      <!-- Layer 1: Starry Night Sky + Clouds -->
+      <div class="night-sky" aria-hidden="true">
+        <div class="sky-stars"></div>
+        <div class="sky-clouds"></div>
+      </div>
+
+      <!-- Layer 2: Bat-Signal Style Light Beams with Unicorn Silhouette -->
+      <canvas id="batlight-canvas" class="layer-canvas layer-canvas--batlight" aria-hidden="true"></canvas>
+
+      <!-- Layer 3: Back Floating Balloons -->
+      <div id="balloons-back" class="balloons-layer balloons-layer--back" aria-hidden="true"></div>
+
+      <!-- Layer 4: Center Stage — Harry Potter Unicorn + Bold Rainbow Message -->
+      <div class="celebration-stage">
+        <div class="unicorn-wrap">
+          <div class="unicorn-aura" aria-hidden="true"></div>
+          <div class="unicorn-sparkles" aria-hidden="true">
+            <span class="magic-star star-1"></span>
+            <span class="magic-star star-2"></span>
+            <span class="magic-star star-3"></span>
+            <span class="magic-star star-4"></span>
+            <span class="magic-star star-5"></span>
+            <span class="magic-star star-6"></span>
+          </div>
+          <img
+            id="unicorn-img"
+            class="unicorn-img"
+            src="./assets/hp-unicorn.png"
+            alt="A colourful smiling unicorn wearing Harry Potter style round glasses and a striped wizard scarf"
+          />
+          <div class="unicorn-cloud-base" aria-hidden="true"></div>
+        </div>
+
+        <h1 class="birthday-headline" aria-label="Happy Birthday to You!!!">
+          <span class="headline-letters" id="headline-letters">Happy Birthday to You!!!</span>
+        </h1>
+      </div>
+
+      <!-- Layer 5: Foreground Surrounding Floating Balloons -->
+      <div id="balloons-front" class="balloons-layer balloons-layer--front" aria-hidden="true"></div>
+
+      <!-- Layer 6: Colourful Explosions of Confetti Raining Down -->
+      <canvas id="confetti-canvas" class="layer-canvas layer-canvas--confetti" aria-hidden="true"></canvas>
+
+      <!-- Layer 7: Colourful Lights Flashing Directly at the Viewer -->
+      <div id="flashing-lights" class="flashing-lights" aria-hidden="true">
+        <div class="viewer-flash-wash" id="viewer-flash-wash"></div>
+        <div class="flash-emitter flash-emitter--1"></div>
+        <div class="flash-emitter flash-emitter--2"></div>
+        <div class="flash-emitter flash-emitter--3"></div>
+        <div class="flash-emitter flash-emitter--4"></div>
+        <div class="flash-emitter flash-emitter--5"></div>
+        <div class="flash-emitter flash-emitter--6"></div>
+        <div class="flash-emitter flash-emitter--7"></div>
+        <div class="flash-emitter flash-emitter--8"></div>
+        <div class="flash-emitter flash-emitter--9"></div>
+        <div class="flash-emitter flash-emitter--10"></div>
+      </div>
+
+      <!-- Subtle floating utility controls -->
+      <div class="party-controls" role="toolbar" aria-label="Celebration controls">
+        <button id="confetti-btn" class="ctrl-btn" type="button" title="Launch confetti explosion">
+          Confetti!
+        </button>
+        <button id="lights-btn" class="ctrl-btn" type="button" aria-pressed="true" title="Toggle flashing lights intensity">
+          Lights: Bright
+        </button>
+        <button id="sound-btn" class="ctrl-btn" type="button" aria-pressed="true" title="Toggle birthday music">
+          Sound: On
+        </button>
+        <button id="back-btn" class="ctrl-btn ctrl-btn--ghost" type="button" title="Return to start screen">
+          Replay
+        </button>
+      </div>
+    </section>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,746 @@
+:root {
+  --sky-deep: #050314;
+  --sky-mid: #100830;
+  --sky-glow: #1f0e4f;
+  --neon-pink: #ff3cac;
+  --neon-cyan: #2af5ff;
+  --neon-yellow: #ffe53b;
+  --neon-lime: #4eff8f;
+  --neon-violet: #a855ff;
+  --neon-orange: #ff7b29;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sky-deep);
+  color: #ffffff;
+  font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   SHARED SCREEN STATES
+   ========================================================= */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   SCREEN 1: SIMPLE LANDING PAGE
+   ========================================================= */
+.screen--landing {
+  background: radial-gradient(circle at 50% 42%, #20124d 0%, #0e0828 52%, #060414 100%);
+  z-index: 20;
+}
+
+.landing-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 14% 22%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 28% 76%, rgba(255, 232, 130, 0.8), transparent),
+    radial-gradient(2px 2px at 42% 18%, rgba(70, 243, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 67% 28%, rgba(255, 118, 206, 0.85), transparent),
+    radial-gradient(2px 2px at 81% 69%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 90% 19%, rgba(255, 229, 59, 0.85), transparent),
+    radial-gradient(2px 2px at 22% 52%, rgba(168, 85, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 56% 84%, rgba(78, 255, 143, 0.75), transparent),
+    radial-gradient(2px 2px at 74% 46%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 10% 85%, rgba(255, 120, 205, 0.75), transparent);
+  animation: gentleTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+.landing-glow {
+  position: absolute;
+  width: min(560px, 92vw);
+  height: min(560px, 92vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 60, 172, 0.24) 0%,
+    rgba(116, 75, 255, 0.16) 42%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  animation: slowPulse 5s ease-in-out infinite alternate;
+}
+
+.landing-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.landing-sparkle-icon {
+  filter: drop-shadow(0 0 18px rgba(255, 215, 85, 0.6));
+  animation: floatIcon 3.2s ease-in-out infinite;
+}
+
+.birthday-btn {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  padding: 24px 48px;
+  cursor: pointer;
+  font-family: "Fredoka", "Outfit", sans-serif;
+  font-size: clamp(1.35rem, 3.4vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #ffffff;
+  background: linear-gradient(125deg, #ff2e97 0%, #8f3dff 38%, #00c8ff 74%, #ff9900 100%);
+  background-size: 230% 230%;
+  animation: rainbowShift 5.5s ease infinite;
+  box-shadow:
+    0 12px 38px rgba(255, 46, 151, 0.45),
+    0 0 0 3px rgba(255, 255, 255, 0.28) inset,
+    0 0 34px rgba(0, 200, 255, 0.4);
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.22s ease;
+  text-shadow: 0 2px 10px rgba(10, 4, 34, 0.45);
+}
+
+.birthday-btn:hover {
+  transform: translateY(-4px) scale(1.045);
+  box-shadow:
+    0 18px 48px rgba(255, 46, 151, 0.62),
+    0 0 0 4px rgba(255, 255, 255, 0.48) inset,
+    0 0 54px rgba(42, 245, 255, 0.65);
+}
+
+.birthday-btn:active {
+  transform: translateY(1px) scale(0.975);
+}
+
+.birthday-btn:focus-visible {
+  outline: 4px solid #ffe53b;
+  outline-offset: 6px;
+}
+
+.birthday-btn__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  animation: btnShimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.birthday-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transition Portal Flash */
+.portal-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #ffe55c 28%,
+    #ff45bc 62%,
+    #2ef4ff 100%
+  );
+}
+
+.portal-flash.is-flashing {
+  animation: portalBurst 0.85s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+/* =========================================================
+   SCREEN 2: CELEBRATION SCENE
+   ========================================================= */
+.screen--celebration {
+  background: radial-gradient(ellipse at 50% 34%, #1d104b 0%, #0b0624 55%, #040210 100%);
+  z-index: 10;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Layer 1: Starry Night Sky */
+.night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 18% 36%, #ffe57f, transparent),
+    radial-gradient(2px 2px at 26% 14%, #7df9ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 27%, #ffffff, transparent),
+    radial-gradient(2px 2px at 49% 10%, #ff9ce8, transparent),
+    radial-gradient(1.5px 1.5px at 61% 20%, #ffffff, transparent),
+    radial-gradient(2px 2px at 73% 11%, #ffe57f, transparent),
+    radial-gradient(1.5px 1.5px at 84% 25%, #80f8ff, transparent),
+    radial-gradient(2px 2px at 93% 14%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 12% 68%, #d4b8ff, transparent),
+    radial-gradient(2px 2px at 89% 64%, #ffacec, transparent),
+    radial-gradient(1.5px 1.5px at 46% 32%, #ffffff, transparent),
+    radial-gradient(2px 2px at 5% 44%, #ffe891, transparent),
+    radial-gradient(1.5px 1.5px at 95% 42%, #ffffff, transparent);
+  animation: gentleTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 24% at 22% 22%, rgba(92, 62, 185, 0.25), transparent 72%),
+    radial-gradient(ellipse 44% 26% at 78% 20%, rgba(154, 48, 178, 0.22), transparent 72%),
+    radial-gradient(ellipse 56% 30% at 50% 14%, rgba(44, 96, 198, 0.2), transparent 74%);
+}
+
+/* Layer Canvases */
+.layer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer-canvas--batlight {
+  z-index: 4;
+}
+
+.layer-canvas--confetti {
+  z-index: 24;
+}
+
+/* =========================================================
+   LAYER 3 & 5: FLOATING BALLOONS
+   ========================================================= */
+.balloons-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.balloons-layer--back {
+  z-index: 8;
+}
+
+.balloons-layer--front {
+  z-index: 18;
+}
+
+.balloon {
+  position: absolute;
+  left: var(--x, 50%);
+  bottom: -180px;
+  width: var(--size, 76px);
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+  animation:
+    balloonRise var(--rise-dur, 14s) linear var(--delay, 0s) infinite,
+    balloonSway var(--sway-dur, 4.2s) ease-in-out var(--delay, 0s) infinite alternate;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+.balloon--orbit {
+  bottom: auto;
+  top: var(--y, 35%);
+  animation:
+    balloonBob var(--bob-dur, 3.8s) ease-in-out var(--delay, 0s) infinite alternate,
+    balloonSway var(--sway-dur, 4.8s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.balloon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.balloon:hover {
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.65));
+}
+
+.balloon.is-popped {
+  animation: balloonPop 0.22s ease-out forwards !important;
+  pointer-events: none;
+}
+
+/* =========================================================
+   LAYER 4: CENTER STAGE — HARRY POTTER UNICORN + MESSAGE
+   ========================================================= */
+.celebration-stage {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1120px;
+  padding: 16px 20px 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.unicorn-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(440px, 74vw, 50vh);
+  aspect-ratio: 1 / 1;
+  margin-bottom: 6px;
+  animation: unicornEntrance 0.9s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
+}
+
+.unicorn-aura {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 60, 172, 0.55),
+    rgba(255, 229, 59, 0.55),
+    rgba(42, 245, 255, 0.58),
+    rgba(168, 85, 255, 0.55),
+    rgba(78, 255, 143, 0.5),
+    rgba(255, 60, 172, 0.55)
+  );
+  filter: blur(36px);
+  opacity: 0.72;
+  animation: auraSpin 8s linear infinite, auraPulse 2.4s ease-in-out infinite alternate;
+}
+
+.unicorn-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: unicornFloat 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 215, 120, 0.52))
+    drop-shadow(0 0 42px rgba(255, 60, 172, 0.42))
+    drop-shadow(0 16px 26px rgba(4, 2, 16, 0.75));
+  /* Softly dissolve bottom & far-left border contact so the cutout floats seamlessly */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 100%);
+  mask-composite: intersect;
+}
+
+.unicorn-cloud-base {
+  position: absolute;
+  bottom: -4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 20%;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 240, 255, 0.52) 0%,
+    rgba(255, 130, 224, 0.34) 36%,
+    rgba(66, 232, 255, 0.22) 64%,
+    transparent 82%
+  );
+  filter: blur(12px);
+}
+
+/* Twinkling Magic Stars around Unicorn */
+.unicorn-sparkles {
+  position: absolute;
+  inset: -4%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.magic-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+  animation: starSparkle 1.8s ease-in-out infinite;
+}
+
+.star-1 { top: 8%; left: 16%; background: #ffe53b; animation-delay: 0s; }
+.star-2 { top: 14%; right: 12%; background: #2af5ff; animation-delay: 0.35s; width: 22px; height: 22px; }
+.star-3 { top: 48%; left: 2%; background: #ff5ec4; animation-delay: 0.7s; width: 15px; height: 15px; }
+.star-4 { top: 44%; right: 4%; background: #4eff8f; animation-delay: 1.05s; }
+.star-5 { bottom: 20%; left: 10%; background: #ffffff; animation-delay: 1.35s; width: 14px; height: 14px; }
+.star-6 { top: 2%; left: 54%; background: #ffd75e; animation-delay: 0.55s; width: 20px; height: 20px; }
+
+/* BOLD COLOURFUL MESSAGE UNDER THE UNICORN */
+.birthday-headline {
+  position: relative;
+  z-index: 5;
+  margin: 4px 0 0;
+  padding: 6px 14px;
+  font-family: "Fredoka", "Outfit", "Arial Rounded MT Bold", sans-serif;
+  font-size: clamp(2.15rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  filter: drop-shadow(0 6px 0 rgba(16, 4, 42, 0.92))
+    drop-shadow(0 0 24px rgba(255, 60, 172, 0.65))
+    drop-shadow(0 0 44px rgba(42, 245, 255, 0.45));
+}
+
+.headline-letters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.02em;
+}
+
+.headline-char {
+  display: inline-block;
+  color: var(--char-color, #ffe53b);
+  -webkit-text-stroke: clamp(1.5px, 0.25vw, 3px) #19073a;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 rgba(17, 5, 44, 0.88),
+    0 0 18px var(--char-glow, rgba(255, 229, 59, 0.8));
+  animation: letterBounce 1.9s ease-in-out var(--char-delay, 0s) infinite;
+}
+
+.headline-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+/* =========================================================
+   LAYER 7: COLOURFUL LIGHTS FLASHING DIRECTLY AT THE VIEWER
+   ========================================================= */
+.flashing-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.flashing-lights.is-gentle {
+  opacity: 0.24;
+}
+
+.viewer-flash-wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 60, 172, 0.26) 44%,
+    rgba(42, 245, 255, 0.2) 85%
+  );
+  animation: viewerWashPulse 1.65s ease-in-out infinite;
+}
+
+.flash-emitter {
+  position: absolute;
+  width: var(--flare-size, 250px);
+  height: var(--flare-size, 250px);
+  transform: translate(-50%, -50%) scale(0.15);
+  border-radius: 50%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #ffffff 12%,
+    var(--flare-color, #2af5ff) 32%,
+    transparent 70%
+  );
+  animation: directViewerFlash var(--flash-dur, 1.35s) ease-out var(--flash-delay, 0s) infinite;
+}
+
+/* Horizontal & vertical anamorphic starburst lens-flare rays shining straight toward the viewer */
+.flash-emitter::before,
+.flash-emitter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--flare-color, #2af5ff) 25%,
+    #ffffff 50%,
+    var(--flare-color, #2af5ff) 75%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+}
+
+.flash-emitter::before {
+  width: 240%;
+  height: 11px;
+}
+
+.flash-emitter::after {
+  width: 11px;
+  height: 220%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--flare-color, #2af5ff) 25%,
+    #ffffff 50%,
+    var(--flare-color, #2af5ff) 75%,
+    transparent 100%
+  );
+}
+
+.flash-emitter--1 { top: 8%; left: 10%; --flare-color: #2af5ff; --flare-size: 270px; --flash-dur: 1.15s; --flash-delay: 0s; }
+.flash-emitter--2 { top: 9%; left: 36%; --flare-color: #ff3cac; --flare-size: 240px; --flash-dur: 1.4s; --flash-delay: 0.35s; }
+.flash-emitter--3 { top: 8%; left: 66%; --flare-color: #ffe53b; --flare-size: 260px; --flash-dur: 1.25s; --flash-delay: 0.72s; }
+.flash-emitter--4 { top: 10%; left: 90%; --flare-color: #4eff8f; --flare-size: 280px; --flash-dur: 1.3s; --flash-delay: 0.18s; }
+.flash-emitter--5 { top: 44%; left: 6%; --flare-color: #ff7b29; --flare-size: 260px; --flash-dur: 1.45s; --flash-delay: 0.55s; }
+.flash-emitter--6 { top: 46%; left: 94%; --flare-color: #b465ff; --flare-size: 265px; --flash-dur: 1.2s; --flash-delay: 0.92s; }
+.flash-emitter--7 { top: 84%; left: 9%; --flare-color: #ff3cac; --flare-size: 270px; --flash-dur: 1.32s; --flash-delay: 0.42s; }
+.flash-emitter--8 { top: 88%; left: 33%; --flare-color: #2af5ff; --flare-size: 230px; --flash-dur: 1.5s; --flash-delay: 0.85s; }
+.flash-emitter--9 { top: 88%; left: 68%; --flare-color: #ffe53b; --flare-size: 235px; --flash-dur: 1.22s; --flash-delay: 0.25s; }
+.flash-emitter--10 { top: 84%; left: 91%; --flare-color: #4eff8f; --flare-size: 275px; --flash-dur: 1.38s; --flash-delay: 0.64s; }
+
+/* =========================================================
+   UTILITY CONTROLS BAR
+   ========================================================= */
+.party-controls {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: rgba(12, 8, 36, 0.56);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.ctrl-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 60, 172, 0.35);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.ctrl-btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================================
+   KEYFRAME ANIMATIONS
+   ========================================================= */
+@keyframes gentleTwinkle {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes slowPulse {
+  0% { transform: scale(0.95); opacity: 0.72; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes rainbowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes btnShimmer {
+  0%, 55% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes portalBurst {
+  0% { opacity: 0; transform: scale(0.6); }
+  28% { opacity: 0.96; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes unicornEntrance {
+  0% { opacity: 0; transform: scale(0.38) translateY(36px) rotate(-6deg); }
+  65% { opacity: 1; transform: scale(1.06) translateY(-6px) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+@keyframes unicornFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+  50% { transform: translateY(-13px) rotate(1.4deg); }
+}
+
+@keyframes auraSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes auraPulse {
+  0% { opacity: 0.56; transform: scale(0.96); }
+  100% { opacity: 0.88; transform: scale(1.06); }
+}
+
+@keyframes starSparkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.22) rotate(35deg); opacity: 1; }
+}
+
+@keyframes letterBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-8px) scale(1.06); }
+}
+
+@keyframes balloonRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 0.96; }
+  90% { opacity: 0.96; }
+  100% { transform: translate3d(0, calc(-100dvh - 280px), 0); opacity: 0; }
+}
+
+@keyframes balloonBob {
+  0% { transform: translate3d(0, -14px, 0) rotate(-3deg); }
+  100% { transform: translate3d(0, 14px, 0) rotate(3deg); }
+}
+
+@keyframes balloonSway {
+  0% { margin-left: -14px; }
+  100% { margin-left: 14px; }
+}
+
+@keyframes balloonPop {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.38); opacity: 0.85; }
+  100% { transform: scale(0.1); opacity: 0; }
+}
+
+@keyframes directViewerFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(10deg);
+  }
+  26% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.92) rotate(16deg);
+  }
+  44% {
+    opacity: 0.14;
+    transform: translate(-50%, -50%) scale(0.42) rotate(22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18) rotate(28deg);
+  }
+}
+
+@keyframes viewerWashPulse {
+  0%, 100% { opacity: 0.04; filter: hue-rotate(0deg); }
+  25% { opacity: 0.32; filter: hue-rotate(90deg); }
+  50% { opacity: 0.08; filter: hue-rotate(180deg); }
+  75% { opacity: 0.34; filter: hue-rotate(270deg); }
+}
+
+@media (max-width: 640px) {
+  .birthday-btn {
+    padding: 20px 30px;
+  }
+
+  .unicorn-wrap {
+    width: min(310px, 76vw, 44vh);
+  }
+
+  .party-controls {
+    top: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+
+  .flash-emitter {
+    width: calc(var(--flare-size, 240px) * 0.65);
+    height: calc(var(--flare-size, 240px) * 0.65);
+  }
+}
