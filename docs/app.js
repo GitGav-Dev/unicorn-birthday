@@ -44,28 +44,27 @@
   ];
 
   function renderHeadlineLetters() {
-    const text = "Happy Birthday to You!!!";
+    const words = "Happy Birthday to You!!!".split(" ");
     headlineLettersEl.textContent = "";
     let colorIdx = 0;
 
-    for (const ch of text) {
-      if (ch === " ") {
-        const space = document.createElement("span");
-        space.className = "headline-space";
-        space.innerHTML = "&nbsp;";
-        headlineLettersEl.appendChild(space);
-        continue;
+    for (const word of words) {
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "headline-word";
+
+      for (const ch of word) {
+        const span = document.createElement("span");
+        span.className = "headline-char";
+        span.textContent = ch;
+        const swatch = LETTER_PALETTE[colorIdx % LETTER_PALETTE.length];
+        span.style.setProperty("--char-color", swatch.color);
+        span.style.setProperty("--char-glow", swatch.glow);
+        span.style.setProperty("--char-delay", `${(colorIdx * 0.085).toFixed(3)}s`);
+        wordSpan.appendChild(span);
+        colorIdx += 1;
       }
 
-      const span = document.createElement("span");
-      span.className = "headline-char";
-      span.textContent = ch;
-      const swatch = LETTER_PALETTE[colorIdx % LETTER_PALETTE.length];
-      span.style.setProperty("--char-color", swatch.color);
-      span.style.setProperty("--char-glow", swatch.glow);
-      span.style.setProperty("--char-delay", `${(colorIdx * 0.085).toFixed(3)}s`);
-      headlineLettersEl.appendChild(span);
-      colorIdx += 1;
+      headlineLettersEl.appendChild(wordSpan);
     }
   }
 
@@ -157,23 +156,94 @@
     return el;
   }
 
-  function populateBalloons() {
+  let lastBalloonMode = null;
+
+  function getLayoutMode() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > w && w <= 760) return "portrait-phone";
+    if (w > h && h <= 520) return "landscape-phone";
+    return "desktop";
+  }
+
+  function populateBalloons(force = false) {
+    const mode = getLayoutMode();
+    if (!force && mode === lastBalloonMode && balloonsFrontEl.childElementCount > 0) {
+      return;
+    }
+    lastBalloonMode = mode;
+
     balloonsBackEl.innerHTML = "";
     balloonsFrontEl.innerHTML = "";
 
-    // Surrounding ring of hovering balloons framing the unicorn on left, right & upper corners
-    const orbitSpecs = [
-      { x: 6, y: 18, size: 86, themeIdx: 0, bobDur: 3.4, swayDur: 4.6, delay: -0.4, front: true },
-      { x: 14, y: 40, size: 96, themeIdx: 1, bobDur: 4.0, swayDur: 5.1, delay: -1.6, front: true },
-      { x: 5, y: 63, size: 84, themeIdx: 2, bobDur: 3.6, swayDur: 4.2, delay: -2.2, front: true },
-      { x: 22, y: 12, size: 68, themeIdx: 3, bobDur: 4.3, swayDur: 5.4, delay: -0.8, front: false },
-      { x: 24, y: 54, size: 70, themeIdx: 4, bobDur: 3.9, swayDur: 4.7, delay: -2.9, front: false },
-      { x: 86, y: 16, size: 88, themeIdx: 5, bobDur: 3.5, swayDur: 4.8, delay: -1.1, front: true },
-      { x: 79, y: 39, size: 98, themeIdx: 6, bobDur: 4.1, swayDur: 5.0, delay: -2.4, front: true },
-      { x: 88, y: 62, size: 84, themeIdx: 7, bobDur: 3.7, swayDur: 4.3, delay: -0.3, front: true },
-      { x: 72, y: 11, size: 66, themeIdx: 2, bobDur: 4.2, swayDur: 5.3, delay: -1.8, front: false },
-      { x: 70, y: 53, size: 68, themeIdx: 0, bobDur: 3.8, swayDur: 4.9, delay: -0.9, front: false },
-    ];
+    let orbitSpecs;
+    let risingSpecs;
+
+    if (mode === "portrait-phone") {
+      // Portrait phone: sleeker balloons framing left, right, top-sides & lower corners without hiding the unicorn or text
+      orbitSpecs = [
+        { x: 9, y: 24, size: 54, themeIdx: 0, bobDur: 3.4, swayDur: 4.5, delay: -0.4, front: true },
+        { x: 8, y: 45, size: 58, themeIdx: 1, bobDur: 4.0, swayDur: 5.0, delay: -1.6, front: true },
+        { x: 11, y: 74, size: 52, themeIdx: 2, bobDur: 3.7, swayDur: 4.3, delay: -2.2, front: true },
+        { x: 24, y: 29, size: 44, themeIdx: 3, bobDur: 4.3, swayDur: 5.2, delay: -0.8, front: false },
+        { x: 91, y: 23, size: 55, themeIdx: 5, bobDur: 3.5, swayDur: 4.7, delay: -1.1, front: true },
+        { x: 92, y: 45, size: 58, themeIdx: 6, bobDur: 4.1, swayDur: 4.9, delay: -2.4, front: true },
+        { x: 89, y: 74, size: 52, themeIdx: 7, bobDur: 3.6, swayDur: 4.4, delay: -0.3, front: true },
+        { x: 76, y: 29, size: 44, themeIdx: 4, bobDur: 4.2, swayDur: 5.3, delay: -1.8, front: false },
+      ];
+
+      risingSpecs = [
+        { x: 12, size: 44, riseDur: 13.0, delay: -2.0, front: false },
+        { x: 30, size: 38, riseDur: 15.5, delay: -6.5, front: false },
+        { x: 50, size: 36, riseDur: 16.8, delay: -10.2, front: false },
+        { x: 70, size: 40, riseDur: 15.0, delay: -4.1, front: false },
+        { x: 88, size: 45, riseDur: 13.6, delay: -8.6, front: false },
+        { x: 16, size: 46, riseDur: 14.5, delay: -9.8, front: true },
+        { x: 84, size: 46, riseDur: 14.8, delay: -5.4, front: true },
+      ];
+    } else if (mode === "landscape-phone") {
+      // Short landscape phone: compact flanking balloons keeping unicorn + Bat-Signals wide open
+      orbitSpecs = [
+        { x: 7, y: 20, size: 54, themeIdx: 0, bobDur: 3.4, swayDur: 4.5, delay: -0.4, front: true },
+        { x: 13, y: 55, size: 58, themeIdx: 1, bobDur: 3.9, swayDur: 4.9, delay: -1.6, front: true },
+        { x: 24, y: 18, size: 44, themeIdx: 3, bobDur: 4.2, swayDur: 5.2, delay: -0.8, front: false },
+        { x: 93, y: 20, size: 54, themeIdx: 5, bobDur: 3.5, swayDur: 4.7, delay: -1.1, front: true },
+        { x: 87, y: 55, size: 58, themeIdx: 6, bobDur: 4.0, swayDur: 5.0, delay: -2.4, front: true },
+        { x: 76, y: 18, size: 44, themeIdx: 2, bobDur: 4.1, swayDur: 5.1, delay: -1.8, front: false },
+      ];
+
+      risingSpecs = [
+        { x: 11, size: 44, riseDur: 12.5, delay: -2.0, front: false },
+        { x: 29, size: 38, riseDur: 14.8, delay: -6.5, front: false },
+        { x: 71, size: 40, riseDur: 14.4, delay: -4.1, front: false },
+        { x: 89, size: 44, riseDur: 12.8, delay: -8.6, front: false },
+      ];
+    } else {
+      // Desktop / tablet: lush surrounding ring of full-size glossy balloons
+      orbitSpecs = [
+        { x: 8, y: 18, size: 86, themeIdx: 0, bobDur: 3.4, swayDur: 4.6, delay: -0.4, front: true },
+        { x: 16, y: 40, size: 96, themeIdx: 1, bobDur: 4.0, swayDur: 5.1, delay: -1.6, front: true },
+        { x: 8, y: 63, size: 84, themeIdx: 2, bobDur: 3.6, swayDur: 4.2, delay: -2.2, front: true },
+        { x: 24, y: 12, size: 68, themeIdx: 3, bobDur: 4.3, swayDur: 5.4, delay: -0.8, front: false },
+        { x: 26, y: 54, size: 70, themeIdx: 4, bobDur: 3.9, swayDur: 4.7, delay: -2.9, front: false },
+        { x: 92, y: 16, size: 88, themeIdx: 5, bobDur: 3.5, swayDur: 4.8, delay: -1.1, front: true },
+        { x: 84, y: 39, size: 98, themeIdx: 6, bobDur: 4.1, swayDur: 5.0, delay: -2.4, front: true },
+        { x: 92, y: 62, size: 84, themeIdx: 7, bobDur: 3.7, swayDur: 4.3, delay: -0.3, front: true },
+        { x: 76, y: 11, size: 66, themeIdx: 2, bobDur: 4.2, swayDur: 5.3, delay: -1.8, front: false },
+        { x: 74, y: 53, size: 68, themeIdx: 0, bobDur: 3.8, swayDur: 4.9, delay: -0.9, front: false },
+      ];
+
+      risingSpecs = [
+        { x: 10, size: 62, riseDur: 13.5, delay: -2.0, front: false },
+        { x: 28, size: 54, riseDur: 15.8, delay: -6.5, front: false },
+        { x: 43, size: 50, riseDur: 17.0, delay: -10.2, front: false },
+        { x: 58, size: 52, riseDur: 16.4, delay: -4.1, front: false },
+        { x: 75, size: 58, riseDur: 14.5, delay: -8.6, front: false },
+        { x: 91, size: 66, riseDur: 13.0, delay: -1.4, front: true },
+        { x: 18, size: 72, riseDur: 14.2, delay: -9.8, front: true },
+        { x: 82, size: 70, riseDur: 15.2, delay: -5.4, front: true },
+      ];
+    }
 
     for (const s of orbitSpecs) {
       const el = makeBalloonEl({
@@ -188,18 +258,6 @@
       });
       (s.front ? balloonsFrontEl : balloonsBackEl).appendChild(el);
     }
-
-    // Continuous upward-floating balloons drifting past behind & around the unicorn
-    const risingSpecs = [
-      { x: 10, size: 62, riseDur: 13.5, delay: -2.0, front: false },
-      { x: 28, size: 54, riseDur: 15.8, delay: -6.5, front: false },
-      { x: 43, size: 50, riseDur: 17.0, delay: -10.2, front: false },
-      { x: 58, size: 52, riseDur: 16.4, delay: -4.1, front: false },
-      { x: 75, size: 58, riseDur: 14.5, delay: -8.6, front: false },
-      { x: 92, size: 66, riseDur: 13.0, delay: -1.4, front: true },
-      { x: 18, size: 72, riseDur: 14.2, delay: -9.8, front: true },
-      { x: 82, size: 70, riseDur: 15.2, delay: -5.4, front: true },
-    ];
 
     risingSpecs.forEach((s, idx) => {
       const el = makeBalloonEl({
@@ -399,18 +457,28 @@
     }
     batCtx.restore();
 
-    // TWO PROMINENT BAT-SIGNAL UNICORN-SILHOUETTE LIGHT BEAMS (upper-left & upper-right sky)
+    // TWO PROMINENT BAT-SIGNAL UNICORN-SILHOUETTE LIGHT BEAMS
+    // Orientation-aware placement so both unicorn silhouettes are 100% visible on portrait & landscape phones
+    const isPortrait = h > w;
     const minDim = Math.min(w, h);
-    const discRx = Math.max(66, Math.min(138, minDim * 0.165));
+    const discRx = isPortrait
+      ? Math.max(54, Math.min(86, w * 0.19))
+      : Math.max(62, Math.min(138, minDim * 0.17));
     const discRy = discRx * 0.84;
 
-    const leftTargetX = w * 0.21 + Math.sin(timeSec * 0.62) * (w * 0.055);
-    const leftTargetY = h * 0.24 + Math.cos(timeSec * 0.52) * (h * 0.045);
-    const leftHue = (46 + Math.sin(timeSec * 0.45) * 32 + 360) % 360; // Golden-yellow to warm amber/lime Bat-Signal glow
+    const swayX = isPortrait ? w * 0.032 : w * 0.055;
+    const swayY = isPortrait ? h * 0.022 : h * 0.042;
+    const baseY = isPortrait ? h * 0.155 : h * 0.25;
+    const leftBaseX = isPortrait ? w * 0.25 : w * 0.2;
+    const rightBaseX = isPortrait ? w * 0.75 : w * 0.8;
 
-    const rightTargetX = w * 0.79 + Math.cos(timeSec * 0.58) * (w * 0.055);
-    const rightTargetY = h * 0.24 + Math.sin(timeSec * 0.48) * (h * 0.045);
-    const rightHue = (188 + Math.sin(timeSec * 0.42 + 1.5) * 58 + 360) % 360; // Electric cyan to neon violet Bat-Signal glow
+    const leftTargetX = leftBaseX + Math.sin(timeSec * 0.62) * swayX;
+    const leftTargetY = baseY + Math.cos(timeSec * 0.52) * swayY;
+    const leftHue = (46 + Math.sin(timeSec * 0.45) * 32 + 360) % 360;
+
+    const rightTargetX = rightBaseX + Math.cos(timeSec * 0.58) * swayX;
+    const rightTargetY = baseY + Math.sin(timeSec * 0.48) * swayY;
+    const rightHue = (188 + Math.sin(timeSec * 0.42 + 1.5) * 58 + 360) % 360;
 
     // Left Bat-Signal beam shoots from lower-left-center upward into upper-left sky
     drawBatlightBeam(
@@ -1306,7 +1374,7 @@
     celebrationScreen.setAttribute("aria-hidden", "false");
 
     resizeCanvases();
-    populateBalloons();
+    populateBalloons(true);
     particles.length = 0;
     launchOpeningSalvo();
     startHappyBirthdayLoop();
@@ -1383,9 +1451,19 @@
     playPopSound();
   });
 
-  window.addEventListener("resize", () => {
-    if (isCelebrating) resizeCanvases();
+  function handleViewportChange() {
+    if (!isCelebrating) return;
+    resizeCanvases();
+    populateBalloons(false);
+  }
+
+  window.addEventListener("resize", handleViewportChange);
+  window.addEventListener("orientationchange", () => {
+    setTimeout(handleViewportChange, 120);
   });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", handleViewportChange);
+  }
 
   window.addEventListener("pagehide", () => {
     stopHappyBirthdayLoop(false);

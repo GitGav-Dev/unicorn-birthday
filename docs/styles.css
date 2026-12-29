@@ -27,6 +27,8 @@ body {
   color: #ffffff;
   font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 /* =========================================================
@@ -113,12 +115,15 @@ body {
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  padding: 24px 48px;
+  max-width: calc(100vw - 32px);
+  padding: clamp(18px, 3.2vh, 24px) clamp(26px, 6vw, 48px);
   cursor: pointer;
   font-family: "Fredoka", "Outfit", sans-serif;
-  font-size: clamp(1.35rem, 3.4vw, 2.05rem);
+  font-size: clamp(1.22rem, 4.4vw, 2.05rem);
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.015em;
+  text-wrap: balance;
   color: #ffffff;
   background: linear-gradient(125deg, #ff2e97 0%, #8f3dff 38%, #00c8ff 74%, #ff9900 100%);
   background-size: 230% 230%;
@@ -273,7 +278,7 @@ body {
 
 .balloon {
   position: absolute;
-  left: var(--x, 50%);
+  left: calc(var(--x, 50%) - (var(--size, 76px) * 0.5));
   bottom: -180px;
   width: var(--size, 76px);
   pointer-events: auto;
@@ -321,7 +326,9 @@ body {
   justify-content: center;
   width: 100%;
   max-width: 1120px;
-  padding: 16px 20px 24px;
+  max-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   text-align: center;
   pointer-events: none;
 }
@@ -331,7 +338,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(440px, 74vw, 50vh);
+  width: min(440px, 68vw, 49dvh);
   aspect-ratio: 1 / 1;
   margin-bottom: 6px;
   animation: unicornEntrance 0.9s cubic-bezier(0.2, 1.35, 0.35, 1) forwards;
@@ -431,11 +438,12 @@ body {
   position: relative;
   z-index: 5;
   margin: 4px 0 0;
-  padding: 6px 14px;
+  padding: 6px 10px;
+  max-width: 96vw;
   font-family: "Fredoka", "Outfit", "Arial Rounded MT Bold", sans-serif;
-  font-size: clamp(2.15rem, 6.2vw, 5.15rem);
+  font-size: clamp(2.05rem, min(6.2vw, 8.2dvh), 5.15rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: 0.015em;
   filter: drop-shadow(0 6px 0 rgba(16, 4, 42, 0.92))
     drop-shadow(0 0 24px rgba(255, 60, 172, 0.65))
@@ -446,7 +454,16 @@ body {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.02em;
+  align-items: baseline;
+  column-gap: 0.28em;
+  row-gap: 0.08em;
+}
+
+.headline-word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.015em;
 }
 
 .headline-char {
@@ -458,11 +475,6 @@ body {
     0 3px 0 rgba(17, 5, 44, 0.88),
     0 0 18px var(--char-glow, rgba(255, 229, 59, 0.8));
   animation: letterBounce 1.9s ease-in-out var(--char-delay, 0s) infinite;
-}
-
-.headline-space {
-  display: inline-block;
-  width: 0.28em;
 }
 
 /* =========================================================
@@ -567,8 +579,8 @@ body {
    ========================================================= */
 .party-controls {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
   z-index: 40;
   display: flex;
   flex-wrap: wrap;
@@ -719,28 +731,98 @@ body {
   75% { opacity: 0.34; filter: hue-rotate(270deg); }
 }
 
-@media (max-width: 640px) {
-  .birthday-btn {
-    padding: 20px 30px;
+/* =========================================================
+   RESPONSIVE: PORTRAIT PHONES & SHORT LANDSCAPE PHONES
+   ========================================================= */
+@media (max-width: 700px) and (orientation: portrait), (max-width: 520px) {
+  .celebration-stage {
+    /* Leave clean open upper sky for Bat-Signal unicorn silhouettes and bottom room for thumb controls */
+    padding-top: max(18dvh, calc(env(safe-area-inset-top) + 110px));
+    padding-bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px));
+    justify-content: center;
   }
 
   .unicorn-wrap {
-    width: min(310px, 76vw, 44vh);
+    width: min(320px, 74vw, 40dvh);
+    margin-bottom: 10px;
   }
 
+  .birthday-headline {
+    font-size: clamp(2.15rem, 10.2vw, 3.35rem);
+    line-height: 1.12;
+    padding: 4px 10px;
+  }
+
+  /* Move utility toolbar to thumb-friendly bottom center so top sky & Bat-Signals stay 100% clear */
   .party-controls {
-    top: 10px;
-    right: 10px;
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100vw - 20px);
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
   .ctrl-btn {
-    padding: 6px 10px;
+    padding: 7px 11px;
     font-size: 0.74rem;
+    white-space: nowrap;
   }
 
   .flash-emitter {
-    width: calc(var(--flare-size, 240px) * 0.65);
-    height: calc(var(--flare-size, 240px) * 0.65);
+    width: calc(var(--flare-size, 240px) * 0.56);
+    height: calc(var(--flare-size, 240px) * 0.56);
+  }
+
+  .flash-emitter::before {
+    height: 7px;
+  }
+
+  .flash-emitter::after {
+    width: 7px;
+  }
+
+  .flash-emitter--5 { top: 48%; left: 4%; }
+  .flash-emitter--6 { top: 50%; left: 96%; }
+  .flash-emitter--7 { top: 82%; left: 8%; }
+  .flash-emitter--8 { top: 84%; left: 32%; }
+  .flash-emitter--9 { top: 84%; left: 68%; }
+  .flash-emitter--10 { top: 82%; left: 92%; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .celebration-stage {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .unicorn-wrap {
+    width: min(240px, 46vw, 54dvh);
+    margin-bottom: 2px;
+  }
+
+  .birthday-headline {
+    font-size: clamp(1.6rem, 8.8dvh, 2.85rem);
+    margin-top: 0;
+    padding: 2px 10px;
+  }
+
+  .party-controls {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    gap: 5px;
+  }
+
+  .ctrl-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+
+  .flash-emitter {
+    width: calc(var(--flare-size, 240px) * 0.58);
+    height: calc(var(--flare-size, 240px) * 0.58);
   }
 }
